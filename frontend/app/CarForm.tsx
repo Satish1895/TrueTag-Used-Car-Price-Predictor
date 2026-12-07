@@ -31,8 +31,14 @@ export default function CarForm() {
 
     // Helper to automatically target the correct server address
     const getBackendUrl = () => {
+        if (process.env.NEXT_PUBLIC_API_URL) {
+            return process.env.NEXT_PUBLIC_API_URL;
+        }
         if (typeof window !== "undefined") {
-            return `http://${window.location.hostname}:8000`;
+            if (window.location.port === "3000") {
+                return `http://${window.location.hostname}:8000`;
+            }
+            return "";
         }
         return "http://localhost:8000";
     };
